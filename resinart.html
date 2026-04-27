@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA | Luxury Handcrafted Resin Art</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;900&display=swap" rel="stylesheet">
+    <style>
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+
+        /* Liquid Animated Background */
+        .liquid-bg {
+            background: linear-gradient(45deg, #020617, #0f172a, #1e1b4b, #020617);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Shine Effect on Hover */
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 60%;
+            height: 300%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(25deg);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .shine-effect:hover::after {
+            left: 160%;
+            top: -50%;
+        }
+
+        /* Navbar transitions */
+        #navbar {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-scrolled {
+            background: rgba(2, 6, 23, 0.95);
+            backdrop-filter: blur(24px);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: all 0.4s ease-in-out;
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-body selection:bg-purple-500/30 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 py-6">
+        <div class="container mx-auto px-4 sm:px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <i data-lucide="palette" class="text-white w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-display font-bold tracking-tighter text-white">LUMINA</span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8 text-[10px] font-black uppercase tracking-[0.2em]">
+                <a href="#gallery" class="hover:text-teal-400 transition-colors">Gallery</a>
+                <a href="#studio" class="hover:text-teal-400 transition-colors">Studio</a>
+                <a href="#bespoke" class="hover:text-teal-400 transition-colors">Bespoke</a>
+                <a href="https://wa.me/1234567890" class="bg-white text-slate-950 px-6 py-2.5 rounded-full hover:bg-emerald-500 hover:text-white transition-all font-bold flex items-center gap-2">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.631 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.415-8.407"/></svg>
+                    Start Order
+                </a>
+            </div>
+
+            <button id="menu-toggle" class="lg:hidden p-2 text-white/70">
+                <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="absolute top-full left-0 w-full bg-slate-950 border-b border-white/10 p-8 flex flex-col gap-6 lg:hidden">
+            <a href="#gallery" class="text-2xl font-display italic mobile-link">Gallery</a>
+            <a href="#studio" class="text-2xl font-display italic mobile-link">Studio</a>
+            <a href="#bespoke" class="text-2xl font-display italic mobile-link">Bespoke</a>
+            <a href="https://wa.me/1234567890" class="bg-emerald-600 text-white p-5 rounded-2xl text-center font-bold flex items-center justify-center gap-3 shadow-xl">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.631 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.415-8.407"/></svg>
+                WhatsApp Studio
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0 liquid-bg opacity-30"></div>
+        <div class="container mx-auto px-4 sm:px-6 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-6 py-2 rounded-full glass-card text-teal-300 text-[10px] font-black uppercase tracking-[0.3em] mb-8">
+                <i data-lucide="sparkles" class="w-3 h-3"></i> The New Frontier of Resin art
+            </div>
+            <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-[9rem] font-display font-bold leading-[1] mb-8 tracking-tight">
+                Poured with <br />
+                <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-teal-400">Chaos & Logic</span>
+            </h1>
+            <p class="text-slate-400 text-base sm:text-lg md:text-xl max-w-3xl mx-auto mb-12 font-body font-light leading-relaxed">
+                Where high-gloss chemistry meets human intuition. Every piece is hand-poured, degassed for clarity, and cured for 72 hours to create a permanent prism of memory.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/1234567890" class="w-full sm:w-auto px-10 py-5 bg-emerald-600 text-white rounded-full font-black text-lg hover:bg-emerald-500 transition-all flex items-center justify-center gap-3 shadow-xl">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.631 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.415-8.407"/></svg>
+                    Order Commission
+                </a>
+                <a href="#gallery" class="w-full sm:w-auto px-10 py-5 glass-card rounded-full font-bold text-lg hover:bg-white/10 transition-all border border-white/20 text-center">
+                    Explore Collection
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 sm:py-32 bg-slate-950 relative overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="max-w-xl mb-16 sm:mb-24">
+                <span class="text-purple-400 text-[10px] font-black uppercase tracking-[0.4em] mb-4 block">The Selection</span>
+                <h2 class="text-4xl sm:text-6xl font-display font-bold mb-6 italic">Masterpieces</h2>
+                <p class="text-slate-500 text-lg">Individually poured, mathematically unique, and impossible to replicate.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 lg:gap-12">
+                
+                <!-- Product 1 -->
+                <div class="group relative glass-card rounded-[2.5rem] overflow-hidden shine-effect transition-transform hover:-translate-y-2">
+                    <div class="aspect-[4/5] overflow-hidden relative">
+
+                        <!-- [EDIT IMAGE URL 1 BELOW] -->
+
+
+                        <img src="https://images.unsplash.com/photo-1634712282287-14cc5519d20e?auto=format&fit=crop&q=80&w=800" alt="Abyssal Lacing Tray" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+
+
+                        <!-- [EDIT IMAGE URL 1 ABOVE] -->
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-slate-950/90 backdrop-blur-md px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest text-teal-400 border border-white/10">
+                            Technique: Ghost Cells
+                        </div>
+                    </div>
+                    <div class="p-8">
+
+                        <!-- [EDIT TEXT 1 BELOW] -->
+
+
+                        <span class="text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] mb-2 block">Liquid Movement</span>
+                        <h3 class="text-xl font-display font-bold mb-3">Abyssal Lacing Tray</h3>
+                        <p class="text-slate-500 text-sm mb-6 leading-relaxed line-clamp-2">Capturing the violent beauty of the deep Atlantic through 4-layer heat lacing.</p>
+
+
+                        <!-- [EDIT TEXT 1 ABOVE] -->
+
+                        <div class="flex justify-between items-center pt-6 border-t border-white/5">
+                            <span class="text-2xl font-bold text-white tracking-tighter">$320</span>
+                            <a href="https://wa.me/1234567890" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white px-4 py-2 rounded-xl transition-all font-bold text-xs uppercase">
+                                Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Product 2 -->
+                <div class="group relative glass-card rounded-[2.5rem] overflow-hidden shine-effect transition-transform hover:-translate-y-2">
+                    <div class="aspect-[4/5] overflow-hidden relative">
+
+                        <!-- [EDIT IMAGE URL 2 BELOW] -->
+
+
+                        <img src="https://images.unsplash.com/photo-1621274136283-662f3f9828e8?auto=format&fit=crop&q=80&w=800" alt="Crushed Quartz Geode" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+
+
+                        <!-- [EDIT IMAGE URL 2 ABOVE] -->
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-slate-950/90 backdrop-blur-md px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest text-teal-400 border border-white/10">
+                            Sculpted Depth
+                        </div>
+                    </div>
+                    <div class="p-8">
+
+                        <!-- [EDIT TEXT 2 BELOW] -->
+
+
+                        <span class="text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] mb-2 block">Mineral Fusion</span>
+                        <h3 class="text-xl font-display font-bold mb-3">Crushed Quartz Geode</h3>
+                        <p class="text-slate-500 text-sm mb-6 leading-relaxed line-clamp-2">A three-dimensional geode wall installation with genuine amethysts and gold leaf.</p>
+
+
+                        <!-- [EDIT TEXT 2 ABOVE] -->
+
+                        <div class="flex justify-between items-center pt-6 border-t border-white/5">
+                            <span class="text-2xl font-bold text-white tracking-tighter">$580</span>
+                            <a href="https://wa.me/1234567890" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white px-4 py-2 rounded-xl transition-all font-bold text-xs uppercase">
+                                Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Product 3 -->
+                <div class="group relative glass-card rounded-[2.5rem] overflow-hidden shine-effect transition-transform hover:-translate-y-2">
+                    <div class="aspect-[4/5] overflow-hidden relative">
+
+                        <!-- [EDIT IMAGE URL 3 BELOW] -->
+
+
+                        <img src="https://images.unsplash.com/photo-1569091791842-7cfb64e04797?auto=format&fit=crop&q=80&w=800" alt="Solstice Bloom Inlay" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+
+
+                        <!-- [EDIT IMAGE URL 3 ABOVE] -->
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-slate-950/90 backdrop-blur-md px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest text-teal-400 border border-white/10">
+                            Everlasting Nature
+                        </div>
+                    </div>
+                    <div class="p-8">
+
+                        <!-- [EDIT TEXT 3 BELOW] -->
+
+
+                        <span class="text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] mb-2 block">Botanical</span>
+                        <h3 class="text-xl font-display font-bold mb-3">Solstice Bloom Inlay</h3>
+                        <p class="text-slate-500 text-sm mb-6 leading-relaxed line-clamp-2">Real wildflowers suspended in optical-grade resin, hand-polished to a mirror finish.</p>
+
+
+                        <!-- [EDIT TEXT 3 ABOVE] -->
+
+                        <div class="flex justify-between items-center pt-6 border-t border-white/5">
+                            <span class="text-2xl font-bold text-white tracking-tighter">$245</span>
+                            <a href="https://wa.me/1234567890" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white px-4 py-2 rounded-xl transition-all font-bold text-xs uppercase">
+                                Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Product 4 -->
+                <div class="group relative glass-card rounded-[2.5rem] overflow-hidden shine-effect transition-transform hover:-translate-y-2">
+                    <div class="aspect-[4/5] overflow-hidden relative">
+
+                        <!-- [EDIT IMAGE URL 4 BELOW] -->
+
+
+                        <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=800" alt="Nebula Glass Coasters" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+
+
+                        <!-- [EDIT IMAGE URL 4 ABOVE] -->
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-slate-950/90 backdrop-blur-md px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest text-teal-400 border border-white/10">
+                            Organic Chemistry
+                        </div>
+                    </div>
+                    <div class="p-8">
+
+                        <!-- [EDIT TEXT 4 BELOW] -->
+
+
+                        <span class="text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] mb-2 block">Petri Series</span>
+                        <h3 class="text-xl font-display font-bold mb-3">Nebula Glass Coasters</h3>
+                        <p class="text-slate-500 text-sm mb-6 leading-relaxed line-clamp-2">Explosive ink interactions captured in a single-pour petri dish technique.</p>
+
+
+                        <!-- [EDIT TEXT 4 ABOVE] -->
+
+                        <div class="flex justify-between items-center pt-6 border-t border-white/5">
+                            <span class="text-2xl font-bold text-white tracking-tighter">$95</span>
+                            <a href="https://wa.me/1234567890" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white px-4 py-2 rounded-xl transition-all font-bold text-xs uppercase">
+                                Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Section -->
+    <section id="studio" class="py-24 sm:py-32 bg-slate-900/40">
+        <div class="container mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+            <div class="lg:w-1/2 order-2 lg:order-1">
+                <div class="relative rounded-[3rem] overflow-hidden border border-white/10 aspect-[4/5] sm:aspect-video lg:aspect-[4/5] group">
+
+                    <!-- [EDIT STUDIO IMAGE URL BELOW] -->
+
+
+                    <img src="data:image/jpeg;base64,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" alt="Studio Flow" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+
+
+                    <!-- [EDIT STUDIO IMAGE URL ABOVE] -->
+
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-20 h-20 bg-white/10 backdrop-blur-xl border border-white/30 rounded-full flex items-center justify-center text-white hover:scale-110 transition-all cursor-pointer shadow-2xl">
+                            <i data-lucide="play" class="w-6 h-6 fill-white ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 order-1 lg:order-2">
+
+                <!-- [EDIT STUDIO TEXT BELOW] -->
+
+
+                <h2 class="text-4xl sm:text-6xl md:text-7xl font-display font-bold mb-8 leading-[1.1] italic">
+                    From Fluid <br/>to Forever
+                </h2>
+
+
+                <!-- [EDIT STUDIO TEXT ABOVE] -->
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-12">
+                    <div class="group">
+                        <div class="flex items-center gap-3 mb-3 text-teal-400">
+                            <i data-lucide="droplets" class="w-5 h-5"></i>
+                            <h4 class="font-black text-xs uppercase tracking-widest text-white">Precision Mixing</h4>
+                        </div>
+                        <p class="text-slate-500 text-sm leading-relaxed">1:1 ratio control for glass-like durability and scratch resistance.</p>
+                    </div>
+                    <div class="group">
+                        <div class="flex items-center gap-3 mb-3 text-teal-400">
+                            <i data-lucide="focus" class="w-5 h-5"></i>
+                            <h4 class="font-black text-xs uppercase tracking-widest text-white">Bubble-Free</h4>
+                        </div>
+                        <p class="text-slate-500 text-sm leading-relaxed">Industrial degassing to ensure absolute optical clarity.</p>
+                    </div>
+                    <div class="group">
+                        <div class="flex items-center gap-3 mb-3 text-teal-400">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            <h4 class="font-black text-xs uppercase tracking-widest text-white">3D Layering</h4>
+                        </div>
+                        <p class="text-slate-500 text-sm leading-relaxed">Multi-day pours creating real depth and atmospheric effects.</p>
+                    </div>
+                    <div class="group">
+                        <div class="flex items-center gap-3 mb-3 text-teal-400">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            <h4 class="font-black text-xs uppercase tracking-widest text-white">UV Stability</h4>
+                        </div>
+                        <p class="text-slate-500 text-sm leading-relaxed">Archival grade HALS to prevent yellowing over decades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bespoke Section -->
+    <section id="bespoke" class="py-24 sm:py-32 px-4">
+        <div class="container mx-auto glass-card p-10 sm:p-24 lg:p-32 rounded-[3rem] lg:rounded-[5rem] text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-purple-900/10 via-transparent to-teal-500/10 -z-10"></div>
+            <h2 class="text-5xl sm:text-7xl lg:text-[8rem] font-display font-bold mb-10 italic leading-[0.9]">
+                The Bespoke <br/>Commission
+            </h2>
+            <p class="text-slate-400 text-lg sm:text-2xl mb-12 max-w-2xl mx-auto font-light italic">
+                Preserving your wedding bouquet, memorializing a landscape, or matching a specific architectural palette.
+            </p>
+            <a href="https://wa.me/1234567890" class="inline-flex items-center gap-4 px-10 py-6 sm:px-14 sm:py-8 bg-emerald-600 text-white rounded-full font-black text-xl sm:text-3xl hover:scale-105 transition-all shadow-2xl">
+                <svg viewBox="0 0 24 24" class="w-8 h-8 sm:w-10 sm:h-10" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.631 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.415-8.407"/></svg>
+                Design with Us
+            </a>
+            <p class="mt-10 text-slate-500 font-mono tracking-widest uppercase text-[10px]">Currently Accepting Orders for June 2024</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-slate-950 border-t border-white/5">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-12 text-center md:text-left">
+                <div>
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-6">
+                        <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="palette" class="text-white w-4 h-4"></i>
+                        </div>
+                        <span class="text-xl font-display font-bold tracking-tighter">LUMINA</span>
+                    </div>
+                    <p class="text-slate-600 text-sm max-w-xs font-light italic">
+                        Capturing the soul of nature in liquid glass. Hand-poured in the UK.
+                    </p>
+                </div>
+                
+                <div class="flex gap-8 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                    <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                    <a href="#" class="hover:text-white transition-colors">TikTok</a>
+                    <a href="#" class="hover:text-white transition-colors">Behance</a>
+                </div>
+
+                <div class="text-slate-700 text-[9px] font-mono tracking-widest">
+                    © 2024 LUMINA STUDIO | ALL RIGHTS RESERVED
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Responsive WhatsApp FAB -->
+    <a 
+        href="https://wa.me/1234567890"
+        class="fixed bottom-6 right-6 lg:hidden z-50 w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center shadow-2xl animate-bounce border-2 border-white/10"
+    >
+        <svg viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.631 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.415-8.407"/></svg>
+    </a>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isOpening = !mobileMenu.classList.contains('active');
+            
+            if (isOpening) {
+                mobileMenu.classList.add('active');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.remove('active');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            
+            // Re-initialize icons to apply the change
+            lucide.createIcons();
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+
+        // Close menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenu.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in', 'fade-in', 'slide-in-from-bottom-10', 'duration-1000');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
